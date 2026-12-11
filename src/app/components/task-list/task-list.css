@@ -8,7 +8,26 @@
 }
 
 .task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-list li span {
+  flex: 1;
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.task-list button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #b42318;
+  border-radius: 8px;
+  background: white;
+  color: #b42318;
+  font: inherit;
+  cursor: pointer;
 }
 
 .task-list li,

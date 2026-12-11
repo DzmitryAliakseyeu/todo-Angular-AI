@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Task } from '../../task';
 
 @Component({
@@ -8,4 +8,5 @@ import { Task } from '../../task';
 })
 export class TaskList {
   readonly tasks = input.required<readonly Task[]>();
+  readonly taskDeleted = output<number>();
 }
