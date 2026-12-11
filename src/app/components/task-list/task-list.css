@@ -1,0 +1,15 @@
+.task-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-list li,
+.task-list__empty {
+  padding: 14px 16px;
+  border: 1px solid #e1e5ec;
+  border-radius: 8px;
+  background: white;
+}
