@@ -1,0 +1,20 @@
+<form #taskForm="ngForm" class="task-form" (ngSubmit)="submit(taskForm)">
+  <label [for]="inputId()">New task</label>
+  <div class="task-form__controls">
+    <input
+      [id]="inputId()"
+      name="taskTitle"
+      type="text"
+      [(ngModel)]="title"
+      [attr.aria-invalid]="showError ? 'true' : null"
+      [attr.aria-describedby]="showError ? inputId() + '-error' : null"
+      placeholder="What needs to be done?"
+    />
+    <button type="submit">Add</button>
+  </div>
+  @if (showError) {
+    <p class="task-form__error" [id]="inputId() + '-error'" role="alert">
+      Enter a task title.
+    </p>
+  }
+</form>
