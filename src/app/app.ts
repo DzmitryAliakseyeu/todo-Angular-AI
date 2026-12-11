@@ -16,4 +16,8 @@ export class App {
   protected addTask(title: string): void {
     this.tasks.update((tasks) => [...tasks, { id: this.nextTaskId++, title }]);
   }
+
+  protected deleteTask(id: number): void {
+    this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
+  }
 }
