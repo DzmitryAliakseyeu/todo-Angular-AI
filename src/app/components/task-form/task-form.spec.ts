@@ -38,7 +38,7 @@ describe('TaskForm', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe('another-task-error');
     expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
-      'Введите название задачи',
+      'Enter a task title.',
     );
 
     input.value = 'Задача';

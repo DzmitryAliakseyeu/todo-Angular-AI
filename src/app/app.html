@@ -1,5 +1,5 @@
 <main class="todo-app">
-  <h1>Ежедневные задачи</h1>
+  <h1>Daily tasks</h1>
 
   <app-task-form inputId="task-title" (taskAdded)="addTask($event)" />
   <app-task-list [tasks]="tasks()" />

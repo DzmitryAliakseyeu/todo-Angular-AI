@@ -7,7 +7,7 @@ describe('TaskList', () => {
     fixture.componentRef.setInput('tasks', []);
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('.task-list__empty')?.textContent).toContain(
-      'Задач пока нет',
+      'No tasks yet',
     );
 
     fixture.componentRef.setInput('tasks', [

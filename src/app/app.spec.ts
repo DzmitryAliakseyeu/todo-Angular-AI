@@ -18,8 +18,12 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Ежедневные задачи');
-    expect(compiled.querySelector('#task-title')).toBeTruthy();
+    expect(compiled.querySelector('h1')?.textContent).toContain('Daily tasks');
+    expect(compiled.querySelector('label')?.textContent).toContain('New task');
+    expect(compiled.querySelector('#task-title')?.getAttribute('placeholder')).toBe(
+      'What needs to be done?',
+    );
+    expect(compiled.querySelector('button')?.textContent).toContain('Add');
   });
 
   it('should add a trimmed task and clear the input', async () => {
@@ -37,6 +41,9 @@ describe('App', () => {
     const tasks = fixture.nativeElement.querySelectorAll('.task-list li');
     expect(tasks).toHaveLength(1);
     expect(tasks[0].textContent).toContain('Купить молоко');
+    expect(fixture.nativeElement.querySelector('.task-list')?.getAttribute('aria-label')).toBe(
+      'Task list',
+    );
     expect(input.value).toBe('');
   });
 
@@ -54,7 +61,7 @@ describe('App', () => {
 
     expect(fixture.nativeElement.querySelectorAll('.task-list li')).toHaveLength(0);
     expect(fixture.nativeElement.querySelector('.task-list__empty')?.textContent).toContain(
-      'Задач пока нет',
+      'No tasks yet',
     );
   });
 });

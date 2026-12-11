@@ -1,7 +1,7 @@
 @if (tasks().length === 0) {
-  <p class="task-list__empty">Задач пока нет</p>
+  <p class="task-list__empty">No tasks yet</p>
 } @else {
-  <ul class="task-list" aria-label="Список задач">
+  <ul class="task-list" aria-label="Task list">
     @for (task of tasks(); track task.id) {
       <li>{{ task.title }}</li>
     }
